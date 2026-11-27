@@ -1,0 +1,20 @@
+{
+  "title": {
+    "en": "El nuevo pez que fuma",
+    "es": "El nuevo pez que fuma"
+  },
+  "category": {
+    "en": "Feature Film",
+    "es": "Largometraje"
+  },
+  "director": "Luis Fernández",
+  "digitalColor": "Raúl Lavado Verdú",
+  "synopsis": {
+    "en": "In 1976, a young actress makes her debut in the Venezuelan film El pez que fuma. The fallout from appearing nude on screen shadows her career. Decades later, she sees a chance to start over when she joins the remake, but soon finds herself caught in a love triangle that mirrors the one she plays on screen.",
+    "es": "En 1976, una joven actriz debuta en la película venezolana El pez que fuma. Las repercusiones de aparecer desnuda en pantalla marcan su carrera. Décadas después, ve en el remake una oportunidad para empezar de nuevo, pero su vida sentimental acaba reproduciendo el triángulo amoroso que interpreta ante la cámara."
+  },
+  "image": "/img/projects/el-nuevo-pez-que-fuma.jpg",
+  "video": "https://www.youtube.com/watch?v=JnX_QcjabG8",
+  "featured": true,
+  "stills": []
+}

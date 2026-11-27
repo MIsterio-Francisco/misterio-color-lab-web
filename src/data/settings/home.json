@@ -11,6 +11,13 @@
   },
   "carousel": [
     {
+      "image": "img/projects/el-nuevo-pez-que-fuma.jpg",
+      "alt": {
+        "en": "El nuevo pez que fuma — poster",
+        "es": "El nuevo pez que fuma — póster"
+      }
+    },
+    {
       "image": "img/projects/chichero.jpeg",
       "alt": {
         "en": "Chichero — poster",
@@ -88,6 +95,9 @@
     }
   ],
   "featured_projects": [
+    {
+      "project": "El nuevo pez que fuma"
+    },
     {
       "project": "Naira"
     },
