@@ -6,8 +6,8 @@
   },
   "services": [
     {
-      "title": "Integrated Digital Lab",
-      "description": "Creation of dailies, editing proxies, and on-set verification. Technical packages for VOD, broadcast, and distributors. Backup on RAID 5 and storage on LTO-7/8 tapes with integrity verification (MD5/xxHash)."
+      "title": "Integrated Color Lab",
+      "description": "Creation of dailies, editing proxies, and on-set verification. Technical packages for VOD, broadcast, and distributors. Backup on RAID and storage on LTO-8 tapes with integrity verification (MD5/xxHash)."
     },
     {
       "title": "Color Grading & HDR",
