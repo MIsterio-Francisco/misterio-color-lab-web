@@ -13,8 +13,8 @@
     {
       "image": "img/projects/el-nuevo-pez-que-fuma.jpg",
       "alt": {
-        "en": "El nuevo pez que fuma — poster",
-        "es": "El nuevo pez que fuma — póster"
+        "en": "EL PEZ QUE FUMA — poster",
+        "es": "EL PEZ QUE FUMA — póster"
       }
     },
     {
@@ -96,7 +96,7 @@
   ],
   "featured_projects": [
     {
-      "project": "El nuevo pez que fuma"
+      "project": "EL PEZ QUE FUMA"
     },
     {
       "project": "Naira"
