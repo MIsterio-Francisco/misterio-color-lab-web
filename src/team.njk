@@ -1,24 +1,43 @@
 ---
 layout: layouts/base.njk
-title: Our Team | Misterio Color Lab
-permalink: /team/
-seo_description: "Meet the colorists and post-production team behind Misterio Color Lab, a boutique color grading studio in Madrid working with productions worldwide."
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ '/es' if locale.code == 'es' else '' }}/team/"
+translated: true
+eleventyComputed:
+  lang: "{{ locale.code }}"
+  title: "{{ 'Nuestro equipo | Misterio Color Lab' if locale.code == 'es' else 'Our Team | Misterio Color Lab' }}"
+  seo_description: "{{ 'Conoce a los coloristas y al equipo de postproducción de Misterio Color Lab, estudio boutique de etalonaje en Madrid que trabaja con producciones de todo el mundo.' if locale.code == 'es' else 'Meet the colorists and post-production team behind Misterio Color Lab, a boutique color grading studio in Madrid working with productions worldwide.' }}"
 ---
+{%- macro member(m, lang) -%}
+<div class="team-member reveal active">
+    <div class="member-photo-wrapper">
+        {% if m.photo %}<img src="/{{ m.photo | replace(r/^\//, '') }}" alt="{{ m.name }}" class="member-photo" loading="lazy" decoding="async">{% else %}<div class="member-photo"></div>{% endif %}
+    </div>
+    <h3 class="member-name">{{ m.name }}</h3>
+    {%- set role = (m.role[lang] or m.role.en) if m.role.en else m.role %}
+    <p class="member-role">{{ role | safe }}</p>
+    {% if m.email %}<a href="mailto:{{ m.email }}" class="member-email">{{ m.email }}</a>{% endif %}
+</div>
+{%- endmacro -%}
 
 <!-- Team Section -->
 <section class="team-section" id="team" style="padding-top: 12rem;">
     <div class="container">
         <div class="section-header reveal">
-            <h1 class="section-title text-center" data-i18n="section_team">Our Team</h1>
+            <h1 class="section-title text-center" data-i18n="section_team">{{ 'Nuestro Equipo' if lang == 'es' else 'Our Team' }}</h1>
             <div class="section-line center-line"></div>
         </div>
 
+        <!-- Rendered at build time for search engines; main.js re-renders from the CMS data -->
         <div class="team-rows">
             <div class="team-grid team-row-top" id="cms-team-row-top">
-                <!-- Top row (Lead Team) -->
+                {% for m in team.members %}{% if not m.email %}{{ member(m, lang) }}{% endif %}{% endfor %}
             </div>
             <div class="team-grid team-row-bottom" id="cms-team-row-bottom">
-                <!-- Bottom row (Operations/Junior) -->
+                {% for m in team.members %}{% if m.email %}{{ member(m, lang) }}{% endif %}{% endfor %}
             </div>
         </div>
     </div>

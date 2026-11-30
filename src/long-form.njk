@@ -1,15 +1,22 @@
 ---
 layout: layouts/base.njk
-title: Long Form Projects | Misterio Color Lab
-permalink: /long-form/
-seo_description: "Feature films, series and documentaries in the portfolio of Misterio Color Lab, a boutique color grading and finishing studio in Madrid."
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ '/es' if locale.code == 'es' else '' }}/long-form/"
+translated: true
+eleventyComputed:
+  lang: "{{ locale.code }}"
+  title: "{{ 'Cine y series | Misterio Color Lab' if locale.code == 'es' else 'Long Form Projects | Misterio Color Lab' }}"
+  seo_description: "{{ 'Largometrajes, series y documentales del portfolio de Misterio Color Lab, estudio boutique de etalonaje y acabado en Madrid.' if locale.code == 'es' else 'Feature films, series and documentaries in the portfolio of Misterio Color Lab, a boutique color grading and finishing studio in Madrid.' }}"
 ---
 
 <!-- Work / Gallery Section -->
 <section class="work-section" id="work" style="padding-top: 12rem;">
     <div class="container">
         <div class="section-header reveal">
-            <h1 class="section-title" data-i18n="section_work">Featured Projects</h1>
+            <h1 class="section-title" data-i18n="section_work">{{ 'Proyectos Destacados' if lang == 'es' else 'Featured Projects' }}</h1>
             <div class="section-line"></div>
         </div>
 

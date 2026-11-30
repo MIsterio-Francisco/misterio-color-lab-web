@@ -15,6 +15,34 @@ module.exports = function (eleventyConfig) {
     return collectionApi.getFilteredByGlob("src/data/collections/projects/*.json");
   });
 
+  // Bilingual URL helpers.
+  // English pages live unprefixed (/services/) except the home and legal pages
+  // (/en/, /en/legal/); Spanish pages always live under /es/.
+  const EN_PREFIXED = (rest) => rest === "/" || rest.startsWith("/legal/");
+
+  eleventyConfig.addFilter("altUrl", function (url, targetLang) {
+    if (!url) return url;
+    if (url.startsWith("/es/")) {
+      if (targetLang === "es") return url;
+      const rest = url.slice(3);
+      return EN_PREFIXED(rest) ? "/en" + rest : rest;
+    }
+    const rest = url.startsWith("/en/") ? url.slice(3) : url;
+    return targetLang === "es" ? "/es" + rest : url;
+  });
+
+  // Pick the right language from a CMS field that may be a plain string
+  // or an { en, es } object.
+  eleventyConfig.addFilter("loc", function (field, lang = "en") {
+    if (!field) return "";
+    if (typeof field === "string") return field;
+    return field[lang] || field.en || field.es || "";
+  });
+
+  eleventyConfig.addFilter("localeUrl", function (path, lang) {
+    return lang === "es" ? "/es" + path : path;
+  });
+
   eleventyConfig.addFilter("webImage", function (imagePath, width) {
     if (!imagePath) return "";
     if (/^https?:\/\//i.test(imagePath)) return imagePath;

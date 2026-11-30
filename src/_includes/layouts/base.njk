@@ -13,10 +13,15 @@
     <meta name="description" content="{{ pageDesc }}">
     <title>{{ pageTitle }}</title>
     <link rel="canonical" href="{{ currentUrl }}">
+    {% set pageLang = lang | default('en') %}
+    {% set enUrl = page.url | altUrl('en') %}
+    {% set esUrl = page.url | altUrl('es') %}
+    {% if translated %}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ enUrl }}">
+    <link rel="alternate" hreflang="es" href="{{ site.url }}{{ esUrl }}">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}">
+    {% endif %}
     {% if page.url == '/en/' or page.url == '/es/' %}
-    <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
-    <link rel="alternate" hreflang="es" href="{{ site.url }}/es/">
-    <link rel="alternate" hreflang="x-default" href="{{ site.url }}/en/">
     <link rel="preload" as="image" href="/img/video/web/reel-poster.webp" fetchpriority="high">
     {% endif %}
     <link rel="icon" href="/img/favicon.ico" sizes="any">
@@ -107,7 +112,7 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="brand-group">
-                <a href="/" class="brand-logo">
+                <a href="{{ '/es/' if pageLang == 'es' else '/' }}" class="brand-logo">
                     <img src="/img/logo_white.png" alt="Misterio Color Lab" class="brand-logo-img">
                 </a>
                 <a href="#" class="brand-logo dolores-logo-link">
@@ -117,17 +122,17 @@
 
             <div class="nav-right">
                 <ul class="nav-links">
-                    <li><a href="/team/" class="nav-link" data-i18n="nav_team" id="cms-nav_team">{{ 'Nuestro Equipo' if lang == 'es' else 'Our Team' }}</a></li>
-                    <li><a href="/long-form/" class="nav-link" data-i18n="nav_long_form" id="cms-nav_long_form">{{ 'Proyectos' if lang == 'es' else 'Long Form' }}</a></li>
-                    <li><a href="/tvc/" class="nav-link" data-i18n="nav_branded" id="cms-nav_branded">Branded Content</a></li>
-                    <li><a href="/services/" class="nav-link" data-i18n="nav_studio" id="cms-nav_studio">{{ 'Estudio' if lang == 'es' else 'Studio' }}</a></li>
+                    <li><a href="{{ '/team/' | localeUrl(pageLang) }}" class="nav-link" data-i18n="nav_team" id="cms-nav_team">{{ 'Nuestro Equipo' if lang == 'es' else 'Our Team' }}</a></li>
+                    <li><a href="{{ '/long-form/' | localeUrl(pageLang) }}" class="nav-link" data-i18n="nav_long_form" id="cms-nav_long_form">{{ 'Proyectos' if lang == 'es' else 'Long Form' }}</a></li>
+                    <li><a href="{{ '/tvc/' | localeUrl(pageLang) }}" class="nav-link" data-i18n="nav_branded" id="cms-nav_branded">Branded Content</a></li>
+                    <li><a href="{{ '/services/' | localeUrl(pageLang) }}" class="nav-link" data-i18n="nav_studio" id="cms-nav_studio">{{ 'Estudio' if lang == 'es' else 'Studio' }}</a></li>
                     <li><a href="/{{ lang | default('en') }}/#contact" class="nav-link" data-i18n="nav_contact" id="cms-nav_contact">{{ 'Contacto' if lang == 'es' else 'Contact' }}</a></li>
                 </ul>
 
                 <div class="lang-toggle">
-                    <a href="/en/" id="lang-en" class="lang-btn{% if lang != 'es' %} active{% endif %}" lang="en" hreflang="en">EN</a>
+                    <a href="{{ enUrl if translated else '/en/' }}" id="lang-en" class="lang-btn{% if lang != 'es' %} active{% endif %}" lang="en" hreflang="en">EN</a>
                     <span class="separator">|</span>
-                    <a href="/es/" id="lang-es" class="lang-btn{% if lang == 'es' %} active{% endif %}" lang="es" hreflang="es">ES</a>
+                    <a href="{{ esUrl if translated else '/es/' }}" id="lang-es" class="lang-btn{% if lang == 'es' %} active{% endif %}" lang="es" hreflang="es">ES</a>
                 </div>
 
                 <div class="hamburger">
@@ -141,7 +146,7 @@
 
     {% if page.url != '/' %}
     <div class="return-home-wrapper">
-        <a href="/" class="btn-return-home" data-i18n="back_home">← Back to Home</a>
+        <a href="{{ '/es/' if pageLang == 'es' else '/' }}" class="btn-return-home" data-i18n="back_home">{{ '← Volver al inicio' if pageLang == 'es' else '← Back to Home' }}</a>
     </div>
     {% endif %}
 
