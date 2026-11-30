@@ -200,6 +200,23 @@ eleventyComputed:
                             <input type="tel" id="phone" name="phone" placeholder="{{ 'Número de teléfono' if locale.code == 'es' else 'Phone Number' }}"
                                 data-i18n-hold="form_phone" required>
                         </div>
+                        <div class="form-consent">
+                            <label for="privacy-consent">
+                                <input type="checkbox" id="privacy-consent" name="privacy-consent" value="accepted" required>
+                                {% if locale.code == 'es' %}
+                                <span>He leído y acepto la <a href="/es/legal/#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
+                                {% else %}
+                                <span>I have read and accept the <a href="/en/legal/#privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
+                                {% endif %}
+                            </label>
+                            <p class="form-legal-info">
+                                {% if locale.code == 'es' %}
+                                Responsable: Misterio Color Lab. Finalidad: responder a tu solicitud de presupuesto. Derechos: acceso, rectificación, supresión y otros, escribiendo a info@misteriocolorlab.com.
+                                {% else %}
+                                Controller: Misterio Color Lab. Purpose: to answer your quote request. Rights: access, rectification, erasure and others, by writing to info@misteriocolorlab.com.
+                                {% endif %}
+                            </p>
+                        </div>
                         <button type="submit" class="btn btn-primary btn-submit" data-i18n="form_submit">{{ 'Solicitar presupuesto de postproducción' if locale.code == 'es' else 'Request a Post-Production Quote' }}</button>
                     </form>
                 </div>

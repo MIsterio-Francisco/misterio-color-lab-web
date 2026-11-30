@@ -2,6 +2,13 @@
   publish = "_site"
   command = "npm run build"
 
+# Canonical host: always www (matches site.url in src/_data/site.json)
+[[redirects]]
+  from = "https://misteriocolorlab.com/*"
+  to = "https://www.misteriocolorlab.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/"
   to = "/en/"

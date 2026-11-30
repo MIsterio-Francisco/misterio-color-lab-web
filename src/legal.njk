@@ -1,0 +1,87 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale.code }}/legal/index.html"
+eleventyComputed:
+  title: "{{ 'Aviso legal, privacidad y cookies' if locale.code == 'es' else 'Legal notice, privacy and cookies' }}"
+  seo_description: "{{ 'Aviso legal, política de privacidad y política de cookies de Misterio Color Lab.' if locale.code == 'es' else 'Legal notice, privacy policy and cookie policy of Misterio Color Lab.' }}"
+  lang: "{{ locale.code }}"
+---
+{% if locale.code == 'es' %}
+
+<p><a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Política de privacidad</a> · <a href="#cookies">Política de cookies</a></p>
+<p>Última actualización: {{ legal.updated }}</p>
+
+<h2 id="aviso-legal">1. Aviso legal</h2>
+<p>En cumplimiento de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
+<ul>
+  <li><strong>Titular:</strong> {{ legal.owner }}</li>
+  <li><strong>NIF/CIF:</strong> {{ legal.taxId }}</li>
+  <li><strong>Domicilio:</strong> {{ legal.address }}</li>
+  <li><strong>Correo electrónico:</strong> <a href="mailto:{{ legal.email }}">{{ legal.email }}</a></li>
+  <li><strong>Teléfono:</strong> {{ legal.phone }}</li>
+  {% if legal.registry %}<li><strong>Datos registrales:</strong> {{ legal.registry }}</li>{% endif %}
+</ul>
+<p>El acceso a este sitio web es gratuito y atribuye la condición de usuario. Los contenidos (textos, imágenes, logotipos, vídeos y fotogramas) pertenecen a Misterio Color Lab o a sus respectivos titulares, que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. No se permite su reproducción, distribución o transformación sin autorización expresa.</p>
+<p>Misterio Color Lab no se responsabiliza del contenido de sitios web de terceros enlazados desde esta web. La legislación aplicable es la española.</p>
+
+<h2 id="privacidad">2. Política de privacidad</h2>
+<p><strong>Responsable del tratamiento:</strong> {{ legal.owner }} ({{ legal.taxId }}), {{ legal.address }}. Contacto: <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>.</p>
+<p><strong>Datos que tratamos:</strong> nombre, correo electrónico y teléfono que nos facilitas en el formulario de contacto, así como los datos que incluyas en los correos que nos envíes.</p>
+<p><strong>Finalidad:</strong> atender tu solicitud de información o presupuesto y mantener la relación comercial que, en su caso, se derive de ella. No utilizamos tus datos para decisiones automatizadas ni elaboración de perfiles.</p>
+<p><strong>Base jurídica:</strong> tu consentimiento al enviar el formulario (art. 6.1.a RGPD) y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD).</p>
+<p><strong>Conservación:</strong> mientras sea necesario para atender tu solicitud y, después, durante los plazos legales de prescripción de responsabilidades. Si no llega a haber relación comercial, los datos se suprimen como máximo en 12 meses.</p>
+<p><strong>Destinatarios y encargados del tratamiento:</strong> no cedemos tus datos a terceros salvo obligación legal. El sitio y el formulario están alojados en Netlify, Inc. (EE. UU.), que actúa como encargado del tratamiento; las transferencias internacionales se amparan en el EU-US Data Privacy Framework y/o en cláusulas contractuales tipo aprobadas por la Comisión Europea.</p>
+<p><strong>Tus derechos:</strong> puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>. Si consideras que el tratamiento no es correcto, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+<h2 id="cookies">3. Política de cookies</h2>
+<p>Este sitio <strong>no utiliza cookies publicitarias ni de análisis</strong> que requieran tu consentimiento. Solo se emplean los elementos técnicos estrictamente necesarios para su funcionamiento:</p>
+<ul>
+  <li><strong>Netlify</strong> (alojamiento y medición de rendimiento): mide tiempos de carga de forma agregada y sin cookies de seguimiento.</li>
+  <li><strong>Netlify Identity</strong>: almacenamiento local solo para el personal autorizado que accede al gestor de contenidos.</li>
+  <li><strong>Servicios de terceros para fuentes y librerías</strong> (Google Fonts, jsDelivr): al cargar la página tu navegador solicita estos recursos, lo que implica la transmisión de tu dirección IP a dichos proveedores. No instalan cookies.</li>
+  <li><strong>Vídeos incrustados</strong> (Vimeo/YouTube): al reproducir un tráiler, el proveedor del vídeo puede instalar sus propias cookies, sujetas a su política de privacidad.</li>
+</ul>
+<p>Puedes bloquear o eliminar las cookies desde la configuración de tu navegador. Si en el futuro incorporamos cookies no necesarias, te pediremos el consentimiento previamente.</p>
+
+{% else %}
+
+<p><a href="#legal-notice">Legal notice</a> · <a href="#privacy">Privacy policy</a> · <a href="#cookies">Cookie policy</a></p>
+<p>Last updated: {{ legal.updated }}</p>
+
+<h2 id="legal-notice">1. Legal notice</h2>
+<p>In accordance with Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), the owner of this website is:</p>
+<ul>
+  <li><strong>Owner:</strong> {{ legal.owner }}</li>
+  <li><strong>Tax ID (NIF/CIF):</strong> {{ legal.taxId }}</li>
+  <li><strong>Address:</strong> {{ legal.address }}</li>
+  <li><strong>Email:</strong> <a href="mailto:{{ legal.email }}">{{ legal.email }}</a></li>
+  <li><strong>Phone:</strong> {{ legal.phone }}</li>
+  {% if legal.registry %}<li><strong>Registry details:</strong> {{ legal.registry }}</li>{% endif %}
+</ul>
+<p>Access to this website is free of charge. All content (text, images, logos, videos and stills) belongs to Misterio Color Lab or to its respective owners, who have authorised its use, and is protected by intellectual and industrial property law. Reproduction, distribution or transformation without express permission is not allowed.</p>
+<p>Misterio Color Lab is not responsible for the content of third-party websites linked from this site. This website is governed by Spanish law.</p>
+
+<h2 id="privacy">2. Privacy policy</h2>
+<p><strong>Data controller:</strong> {{ legal.owner }} ({{ legal.taxId }}), {{ legal.address }}. Contact: <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>.</p>
+<p><strong>Data we process:</strong> the name, email address and phone number you provide in the contact form, and any data included in emails you send us.</p>
+<p><strong>Purpose:</strong> to answer your request for information or a quote and to manage any business relationship that may follow. We do not use your data for automated decision-making or profiling.</p>
+<p><strong>Legal basis:</strong> your consent when submitting the form (Art. 6(1)(a) GDPR) and steps taken at your request prior to entering into a contract (Art. 6(1)(b) GDPR).</p>
+<p><strong>Retention:</strong> for as long as needed to handle your request and, afterwards, for the applicable statutory limitation periods. If no business relationship follows, data is deleted within 12 months at the latest.</p>
+<p><strong>Recipients and processors:</strong> we do not share your data with third parties unless required by law. The website and form are hosted by Netlify, Inc. (USA), acting as data processor; international transfers rely on the EU-US Data Privacy Framework and/or European Commission standard contractual clauses.</p>
+<p><strong>Your rights:</strong> you may exercise your rights of access, rectification, erasure, objection, restriction and portability, and withdraw your consent at any time, by writing to <a href="mailto:{{ legal.email }}">{{ legal.email }}</a>. You may also lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>
+
+<h2 id="cookies">3. Cookie policy</h2>
+<p>This website <strong>does not use advertising or analytics cookies</strong> that require your consent. Only strictly necessary technical elements are used:</p>
+<ul>
+  <li><strong>Netlify</strong> (hosting and performance monitoring): measures load times in aggregate, without tracking cookies.</li>
+  <li><strong>Netlify Identity</strong>: local storage used only by authorised staff accessing the content manager.</li>
+  <li><strong>Third-party fonts and libraries</strong> (Google Fonts, jsDelivr): loading the page makes your browser request these resources, which transmits your IP address to those providers. They do not set cookies.</li>
+  <li><strong>Embedded videos</strong> (Vimeo/YouTube): when you play a trailer, the video provider may set its own cookies, subject to its privacy policy.</li>
+</ul>
+<p>You can block or delete cookies in your browser settings. If we ever add non-essential cookies, we will ask for your consent first.</p>
+
+{% endif %}

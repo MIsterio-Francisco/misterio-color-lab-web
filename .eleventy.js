@@ -7,7 +7,8 @@ module.exports = function (eleventyConfig) {
     "src/js": "js",
     "src/img": "img",
     "src/admin": "admin",
-    "src/data/settings": "data/settings"
+    "src/data/settings": "data/settings",
+    "src/robots.txt": "robots.txt"
   });
 
   eleventyConfig.addCollection("projects", function(collectionApi) {
