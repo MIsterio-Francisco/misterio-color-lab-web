@@ -5,6 +5,7 @@ pagination:
   size: 1
   alias: locale
 permalink: "/{{ locale.code }}/index.html"
+translated: true
 eleventyComputed:
   title: "{{ locale.title }}"
   seo_description: "{{ locale.description }}"
@@ -111,7 +112,7 @@ eleventyComputed:
                 <!-- Injected by JS -->
             </div>
             <div style="text-align: center; margin-top: 3rem;">
-                <a href="/long-form/" class="btn btn-outline" style="border: 1px solid var(--color-accent); color: white; padding: 0.8rem 2rem; border-radius: 30px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease;">{% if locale.code == 'es' %}Ver todos los proyectos{% else %}View All Long Form{% endif %}</a>
+                <a href="{{ '/long-form/' | localeUrl(locale.code) }}" class="btn btn-outline" style="border: 1px solid var(--color-accent); color: white; padding: 0.8rem 2rem; border-radius: 30px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease;">{% if locale.code == 'es' %}Ver todos los proyectos{% else %}View All Long Form{% endif %}</a>
             </div>
         </div>
     </section>
@@ -124,7 +125,7 @@ eleventyComputed:
                 <div class="section-line"></div>
             </div>
             <div class="tvc-row-grid" id="tcv-grid-home">
-                {% for video in tvc.videos %}
+                {% for video in tvcVideos %}
                 {% if loop.index0 < 4 %}
                 <div class="video-card-premium reveal" id="video-{{ video.title | slugify }}" data-id="{{ video.title | slugify }}" style="width: 100%; height: 100%; cursor: pointer;" data-title="{{ video.title | escape }}" data-video="{% if video.video_url %}{{ video.video_url }}{% else %}https://www.youtube.com/watch?v={{ video.youtube_id }}{% endif %}" data-synopsis="{{ video.credits_html | escape }}" onclick="window.openProjectModal({title: this.getAttribute('data-title'), video: this.getAttribute('data-video'), synopsis: this.getAttribute('data-synopsis'), id: this.getAttribute('data-id')})">
                     <div class="video-container-premium" style="position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px;">
@@ -134,7 +135,7 @@ eleventyComputed:
                             </div>
                         </div>
                         <div class="glass-overlay" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0; transition: opacity 0.3s ease;">
-                            {{ video.title }}
+                            <a href="{{ ('/tvc/' + video.slug + '/') | localeUrl(locale.code) }}" class="project-link" onclick="if (event.metaKey || event.ctrlKey || event.shiftKey) { event.stopPropagation(); } else { event.preventDefault(); }">{{ video.title }}</a>
                         </div>
                     </div>
                 </div>
@@ -142,7 +143,7 @@ eleventyComputed:
                 {% endfor %}
             </div>
             <div style="text-align: center; margin-top: 3rem;">
-                <a href="/tvc/" class="btn btn-outline" style="border: 1px solid var(--color-accent); color: white; padding: 0.8rem 2rem; border-radius: 30px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease;">{% if locale.code == 'es' %}Ver toda la publicidad{% else %}View All Branded Content{% endif %}</a>
+                <a href="{{ '/tvc/' | localeUrl(locale.code) }}" class="btn btn-outline" style="border: 1px solid var(--color-accent); color: white; padding: 0.8rem 2rem; border-radius: 30px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s ease;">{% if locale.code == 'es' %}Ver toda la publicidad{% else %}View All Branded Content{% endif %}</a>
             </div>
         </div>
     </section>

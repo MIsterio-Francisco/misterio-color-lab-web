@@ -2,20 +2,20 @@
 permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
+{%- set pages = ['/en/', '/en/legal/', '/services/', '/team/', '/long-form/', '/tvc/'] -%}
+{%- for project in allProjects %}{% set pages = (pages.push('/project/' + project.slug + '/'), pages) %}{% endfor -%}
+{%- for video in tvcVideos %}{% set pages = (pages.push('/tvc/' + video.slug + '/'), pages) %}{% endfor -%}
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for locale in locales %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for path in pages %}
+{%- set en = path | altUrl('en') %}{% set es = path | altUrl('es') %}
+{%- for loc in [en, es] %}
   <url>
-    <loc>{{ site.url }}/{{ locale.code }}/</loc>
+    <loc>{{ site.url }}{{ loc }}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ en }}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="{{ site.url }}{{ es }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ en }}"/>
   </url>
-{% endfor %}
-{% for path in ['/services/', '/team/', '/long-form/', '/tvc/'] %}
-  <url><loc>{{ site.url }}{{ path }}</loc></url>
-{% endfor %}
-{% for project in allProjects %}
-  <url><loc>{{ site.url }}/project/{{ project.slug }}/</loc></url>
-{% endfor %}
-{% for video in tvcVideos %}
-  <url><loc>{{ site.url }}/tvc/{{ video.slug }}/</loc></url>
-{% endfor %}
+{%- endfor %}
+{%- endfor %}
 </urlset>

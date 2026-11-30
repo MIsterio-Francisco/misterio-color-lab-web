@@ -1,9 +1,16 @@
 ---
 layout: layouts/base.njk
-title: Branded Content | Misterio Color Lab
-permalink: /tvc/
-seo_description: "Discover our high-end TVC commercials and branded content. Misterio Color Lab specializes in cinematic color grading for global brands and advertising campaigns."
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ '/es' if locale.code == 'es' else '' }}/tvc/"
+translated: true
 seo_image: "/img/projects/VIZITA.jpg"
+eleventyComputed:
+  lang: "{{ locale.code }}"
+  title: "{{ 'Publicidad y branded content | Misterio Color Lab' if locale.code == 'es' else 'Branded Content | Misterio Color Lab' }}"
+  seo_description: "{{ 'Spots publicitarios y branded content con etalonaje cinematográfico de Misterio Color Lab para marcas y agencias de todo el mundo.' if locale.code == 'es' else 'Discover our high-end TVC commercials and branded content. Misterio Color Lab specializes in cinematic color grading for global brands and advertising campaigns.' }}"
 ---
 
 <link rel="stylesheet" href="/css/deck.css">
@@ -76,13 +83,13 @@ seo_image: "/img/projects/VIZITA.jpg"
             <div class="hero-logo-wrapper reveal-gsap">
                 <img src="/img/logo_white_hq.png" alt="Misterio Color Lab">
             </div>
-            <h1 class="reveal-gsap" style="font-size: 3.5rem;">BRANDED CONTENT</h1>
+            <h1 class="reveal-gsap" style="font-size: 3.5rem;">{{ 'PUBLICIDAD Y BRANDED CONTENT' if lang == 'es' else 'BRANDED CONTENT' }}</h1>
             <div class="hero-divider reveal-gsap"></div>
             <p class="reveal-gsap" style="max-width: 700px; margin: 0 auto 4rem; font-size: 1.15rem; line-height: 1.7; font-weight: 300;">
-                Crafting visually striking commercial campaigns for global brands. As a premier post-production boutique, <strong>Misterio Color Lab</strong> specializes in high-end cinematic color grading, look development, and finishing—delivering the precise aesthetic that directors and agencies demand.
+                {% if lang == 'es' %}Creamos campañas publicitarias de gran impacto visual para marcas de todo el mundo. Como boutique de postproducción, <strong>Misterio Color Lab</strong> está especializada en etalonaje cinematográfico, desarrollo de looks y acabado, con la estética precisa que piden directores y agencias.{% else %}Crafting visually striking commercial campaigns for global brands. As a premier post-production boutique, <strong>Misterio Color Lab</strong> specializes in high-end cinematic color grading, look development, and finishing—delivering the precise aesthetic that directors and agencies demand.{% endif %}
             </p>
             <div class="scroll-indicator reveal-gsap">
-                <span>SCROLL DOWN</span>
+                <span>{{ 'DESLIZA' if lang == 'es' else 'SCROLL DOWN' }}</span>
                 <div class="mouse"></div>
             </div>
         </div>
@@ -96,7 +103,7 @@ seo_image: "/img/projects/VIZITA.jpg"
         <div class="section-inner tcv-content">
             <div class="tcv-grid">
                 
-                {% for video in tvc.videos %}
+                {% for video in tvcVideos %}
                 <div class="video-card-premium reveal-gsap" id="video-{{ video.title | slugify }}" data-id="{{ video.title | slugify }}" style="cursor: pointer;" data-title="{{ video.title | escape }}" data-video="{% if video.video_url %}{{ video.video_url }}{% else %}https://www.youtube.com/watch?v={{ video.youtube_id }}{% endif %}" data-synopsis="{{ video.credits_html | escape }}" onclick="window.openProjectModal({title: this.getAttribute('data-title'), video: this.getAttribute('data-video'), synopsis: this.getAttribute('data-synopsis'), id: this.getAttribute('data-id')})">
                     <div class="video-container-premium">
                         <div class="showreel-thumb-wrapper" style="background-image: url('https://img.youtube.com/vi/{{ video.youtube_id }}/maxresdefault.jpg');">
@@ -105,7 +112,7 @@ seo_image: "/img/projects/VIZITA.jpg"
                             </div>
                         </div>
                     </div>
-                    <div class="video-meta-title">{{ video.title }}</div>
+                    <div class="video-meta-title"><a href="{{ ('/tvc/' + video.slug + '/') | localeUrl(lang) }}" class="project-link" onclick="if (event.metaKey || event.ctrlKey || event.shiftKey) { event.stopPropagation(); } else { event.preventDefault(); }">{{ video.title }}</a></div>
                 </div>
                 {% endfor %}
 
@@ -121,11 +128,11 @@ seo_image: "/img/projects/VIZITA.jpg"
         <div class="overlay-grad"></div>
         <div class="overlay-vignette"></div>
         <div class="deck-content section-inner reveal-gsap" style="text-align: center;">
-            <img src="/img/logo_white_hq.png" alt="Misterio Color Lab Logo" style="max-width: 350px; width: 80%; margin: 0 auto 1.5rem; opacity: 0.9;">
+            <img src="/img/logo_white_hq.png" alt="Misterio Color Lab" style="max-width: 350px; width: 80%; margin: 0 auto 1.5rem; opacity: 0.9;">
             <div class="hero-divider" style="margin: 2rem auto;"></div>
             <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
-                <a href="/" class="deck-btn-premium" style="background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); color: var(--deck-text);">RETURN TO MAIN</a>
-                <a href="/#contact" class="deck-btn-premium">GET IN TOUCH</a>
+                <a href="{{ '/es/' if lang == 'es' else '/' }}" class="deck-btn-premium" style="background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); color: var(--deck-text);">{{ 'VOLVER AL INICIO' if lang == 'es' else 'RETURN TO MAIN' }}</a>
+                <a href="/{{ lang }}/#contact" class="deck-btn-premium">{{ 'CONTACTA' if lang == 'es' else 'GET IN TOUCH' }}</a>
             </div>
         </div>
     </section>

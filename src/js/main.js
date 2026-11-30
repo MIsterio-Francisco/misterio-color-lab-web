@@ -1,6 +1,9 @@
 // Misterio Color Lab - Advanced Logic & i18n
 document.addEventListener('DOMContentLoaded', () => {
     let currentLang = document.body.getAttribute('data-lang') || 'en';
+    // Spanish pages live under /es/; English ones are unprefixed.
+    const LANG_PREFIX = currentLang === 'es' ? '/es' : '';
+    const stripLangPrefix = (path) => (path && path.startsWith('/es/')) ? path.slice(3) : path;
     let cmsData = { homeData: null, studioData: null, teamData: null, contactData: null };
     let dynamicProjects = [];
 
@@ -147,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="project-info">
                     <span class="project-category">${category}</span>
-                    <h3 class="project-title">${title}</h3>
+                    <h3 class="project-title">${project.slug ? `<a href="${LANG_PREFIX}/project/${project.slug}/" class="project-link">${title}</a>` : title}</h3>
                     <p class="project-director">${project.director}</p>
                 </div>
             `;
@@ -178,6 +181,14 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.addEventListener('click', (e) => {
                 const card = e.target.closest('.project-card');
                 if (!card) return;
+
+                // Title links point to the project page (crawlable); a plain click
+                // keeps opening the modal, modifier clicks open the page normally.
+                const link = e.target.closest('a.project-link');
+                if (link) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+                    e.preventDefault();
+                }
 
                 const projectId = card.dataset.projectId;
                 const project = dynamicProjects.find(p => (p.id || (typeof p.title === 'string' ? p.title : (p.title[currentLang] || p.title.en))) === projectId);
@@ -300,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (project.slug || project.id) {
             const itemSlug = project.slug || project.id;
             const isTvc = (project.category && typeof project.category === 'string' && (project.category.toLowerCase().includes('branded') || project.category.toLowerCase().includes('tvc'))) || (!project.director && !project.digitalColor && (!project.synopsis || typeof project.synopsis === 'string'));
-            const targetPath = isTvc ? '/tvc/' + itemSlug + '/' : '/project/' + itemSlug + '/';
+            const targetPath = LANG_PREFIX + (isTvc ? '/tvc/' + itemSlug + '/' : '/project/' + itemSlug + '/');
             if (window.location.pathname !== targetPath) {
                 window.history.pushState(null, null, targetPath);
             }
@@ -321,10 +332,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (iframeContainer) iframeContainer.innerHTML = '';
         document.body.style.overflow = '';
         
-        if (window.location.pathname.startsWith('/project/') || window.location.pathname.startsWith('/tvc/')) {
+        const currentPath = stripLangPrefix(window.location.pathname);
+        if (currentPath.startsWith('/project/') || currentPath.startsWith('/tvc/')) {
             let fallbackPath = modalOriginPath;
-            if (!fallbackPath || fallbackPath.startsWith('/project/') || fallbackPath.startsWith('/tvc/')) {
-                fallbackPath = window.location.pathname.startsWith('/tvc/') ? '/tvc/' : '/long-form/';
+            const originPath = stripLangPrefix(fallbackPath);
+            if (!fallbackPath || originPath.startsWith('/project/') || originPath.startsWith('/tvc/')) {
+                fallbackPath = LANG_PREFIX + (currentPath.startsWith('/tvc/') ? '/tvc/' : '/long-form/');
             }
             window.history.replaceState(null, null, fallbackPath);
         } else if (window.location.hash && window.location.hash.startsWith('#video-')) {

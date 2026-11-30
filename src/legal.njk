@@ -5,6 +5,7 @@ pagination:
   size: 1
   alias: locale
 permalink: "/{{ locale.code }}/legal/index.html"
+translated: true
 eleventyComputed:
   title: "{{ 'Aviso legal, privacidad y cookies' if locale.code == 'es' else 'Legal notice, privacy and cookies' }}"
   seo_description: "{{ 'Aviso legal, política de privacidad y política de cookies de Misterio Color Lab.' if locale.code == 'es' else 'Legal notice, privacy policy and cookie policy of Misterio Color Lab.' }}"
