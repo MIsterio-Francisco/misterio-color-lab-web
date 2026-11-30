@@ -1112,6 +1112,46 @@ img[src*="eric_weidt.jpg"] {
     font-size: 0.85rem;
 }
 
+.footer-legal {
+    margin-top: 0.5rem;
+}
+
+.footer-legal a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.form-consent {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.form-consent label {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.form-consent input[type="checkbox"] {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+    width: auto;
+}
+
+.form-consent a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.form-legal-info {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
 /* Logo Images */
 .brand-group {
     display: flex;

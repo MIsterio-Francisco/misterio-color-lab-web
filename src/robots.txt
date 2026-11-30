@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://misteriocolorlab.com/sitemap.xml
+Sitemap: https://www.misteriocolorlab.com/sitemap.xml

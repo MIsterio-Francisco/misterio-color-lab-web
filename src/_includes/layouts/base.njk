@@ -47,10 +47,10 @@
       "@context": "https://schema.org",
       "@type": ["Organization", "ProfessionalService"],
       "name": "Misterio Color Lab",
-      "url": "https://misteriocolorlab.com",
+      "url": "{{ site.url }}",
       "inLanguage": "{{ lang | default('en') }}",
-      "logo": "https://misteriocolorlab.com/img/logo_white_hq.png",
-      "image": "https://misteriocolorlab.com/img/logo_white_hq.png",
+      "logo": "{{ site.url }}/img/logo_white_hq.png",
+      "image": "{{ site.url }}/img/logo_white_hq.png",
       "description": "{{ pageDesc }}",
       "priceRange": "€€€",
       "areaServed": ["ES", "MX", "BR", "NO"],
@@ -95,7 +95,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/style.css?v=20260921-1">
+    <link rel="stylesheet" href="/css/style.css?v=20261130-1">
     <!-- intl-tel-input CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/css/intlTelInput.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/css/intlTelInput.css"></noscript>
@@ -173,7 +173,15 @@
         
         </div>
         <div class="footer-bottom">
-            <p>&copy; <span id="current-year"></span> Misterio Color Lab. All rights reserved.</p>
+            <p>&copy; <span id="current-year"></span> Misterio Color Lab. {{ 'Todos los derechos reservados.' if lang == 'es' else 'All rights reserved.' }}</p>
+            {% set legalBase = '/es/legal/' if lang == 'es' else '/en/legal/' %}
+            <p class="footer-legal">
+                {% if lang == 'es' %}
+                <a href="{{ legalBase }}#aviso-legal">Aviso legal</a> · <a href="{{ legalBase }}#privacidad">Privacidad</a> · <a href="{{ legalBase }}#cookies">Cookies</a>
+                {% else %}
+                <a href="{{ legalBase }}#legal-notice">Legal notice</a> · <a href="{{ legalBase }}#privacy">Privacy</a> · <a href="{{ legalBase }}#cookies">Cookies</a>
+                {% endif %}
+            </p>
         </div>
     </footer>
 
