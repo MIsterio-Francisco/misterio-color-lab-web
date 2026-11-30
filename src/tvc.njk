@@ -96,7 +96,7 @@ seo_image: "/img/projects/VIZITA.jpg"
         <div class="section-inner tcv-content">
             <div class="tcv-grid">
                 
-                {% for video in tvc.videos %}
+                {% for video in tvcVideos %}
                 <div class="video-card-premium reveal-gsap" id="video-{{ video.title | slugify }}" data-id="{{ video.title | slugify }}" style="cursor: pointer;" data-title="{{ video.title | escape }}" data-video="{% if video.video_url %}{{ video.video_url }}{% else %}https://www.youtube.com/watch?v={{ video.youtube_id }}{% endif %}" data-synopsis="{{ video.credits_html | escape }}" onclick="window.openProjectModal({title: this.getAttribute('data-title'), video: this.getAttribute('data-video'), synopsis: this.getAttribute('data-synopsis'), id: this.getAttribute('data-id')})">
                     <div class="video-container-premium">
                         <div class="showreel-thumb-wrapper" style="background-image: url('https://img.youtube.com/vi/{{ video.youtube_id }}/maxresdefault.jpg');">
@@ -105,7 +105,7 @@ seo_image: "/img/projects/VIZITA.jpg"
                             </div>
                         </div>
                     </div>
-                    <div class="video-meta-title">{{ video.title }}</div>
+                    <div class="video-meta-title"><a href="/tvc/{{ video.slug }}/" class="project-link" onclick="if (event.metaKey || event.ctrlKey || event.shiftKey) { event.stopPropagation(); } else { event.preventDefault(); }">{{ video.title }}</a></div>
                 </div>
                 {% endfor %}
 

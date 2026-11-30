@@ -1122,6 +1122,11 @@ img[src*="eric_weidt.jpg"] {
     text-underline-offset: 2px;
 }
 
+.project-link {
+    color: inherit;
+    text-decoration: none;
+}
+
 .form-consent {
     font-size: 0.85rem;
     color: var(--color-text-muted);

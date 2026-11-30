@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="project-info">
                     <span class="project-category">${category}</span>
-                    <h3 class="project-title">${title}</h3>
+                    <h3 class="project-title">${project.slug ? `<a href="/project/${project.slug}/" class="project-link">${title}</a>` : title}</h3>
                     <p class="project-director">${project.director}</p>
                 </div>
             `;
@@ -178,6 +178,14 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.addEventListener('click', (e) => {
                 const card = e.target.closest('.project-card');
                 if (!card) return;
+
+                // Title links point to the project page (crawlable); a plain click
+                // keeps opening the modal, modifier clicks open the page normally.
+                const link = e.target.closest('a.project-link');
+                if (link) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+                    e.preventDefault();
+                }
 
                 const projectId = card.dataset.projectId;
                 const project = dynamicProjects.find(p => (p.id || (typeof p.title === 'string' ? p.title : (p.title[currentLang] || p.title.en))) === projectId);
