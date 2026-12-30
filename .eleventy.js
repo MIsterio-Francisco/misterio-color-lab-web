@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 
 module.exports = function (eleventyConfig) {
@@ -47,6 +48,15 @@ module.exports = function (eleventyConfig) {
     if (!imagePath) return "";
     if (/^https?:\/\//i.test(imagePath)) return imagePath;
     return `/img/projects/web/${path.basename(imagePath)}-${width}.webp`;
+  });
+
+  // Social networks skip very heavy images and formats such as AVIF. Use the
+  // light JPG in img/projects/share/ when there is one.
+  eleventyConfig.addFilter("shareImage", function (imagePath) {
+    if (!imagePath || /^https?:\/\//i.test(imagePath)) return imagePath;
+    const name = path.basename(imagePath, path.extname(imagePath)).replace(/ /g, "_") + ".jpg";
+    const exists = fs.existsSync(path.join(__dirname, "src/img/projects/share", name));
+    return exists ? `/img/projects/share/${name}` : imagePath;
   });
 
   eleventyConfig.addFilter("projectAlt", function (item, lang = "en") {
