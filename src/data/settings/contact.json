@@ -1,26 +1,29 @@
 {
-  "location": {
-    "city": "Madrid",
-    "address_line1": "Calle de los Artistas 43",
-    "address_line2": "28020, Madrid, España",
-    "map_link": "https://maps.google.com/?q=..."
-  },
-  "contact": {
-    "subtitle": "Get in touch or drop by our studio.",
-    "phone": "+34 910 000 000",
-    "email": "hola@misteriocolorlab.com",
-    "social": [
-      {
-        "platform": "Instagram",
-        "url": "https://instagram.com/misteriocolorlab"
-      },
-      {
-        "platform": "Vimeo",
-        "url": "https://vimeo.com/misteriocolorlab"
-      }
-    ]
+  "locations": [
+    {
+      "city": "Madrid",
+      "address1": "Calle San Sotero 6",
+      "address2": "28037 Madrid, España"
+    },
+    {
+      "city": "Ciudad de México",
+      "address1": "Goethe 39, Anzures"
+    },
+    {
+      "city": "São Paulo",
+      "address1": "Rua Sebastião Stokler 21"
+    },
+    {
+      "city": "Oslo",
+      "address1": "Oscars gate 27, 0352 Oslo"
+    }
+  ],
+  "details": {
+    "phone": "+34 638 862 751",
+    "email": "info@misteriocolorlab.com"
   },
   "footer": {
-    "description": "Boutique Color Grading Studio based in Madrid."
+    "en": "Boutique Color Grading Studio based in Madrid.",
+    "es": "Estudio boutique de etalonaje en Madrid."
   }
 }

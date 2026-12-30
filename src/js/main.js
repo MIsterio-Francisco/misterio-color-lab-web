@@ -459,13 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (phoneInput && window.intlTelInput) {
             window.intlTelInput(phoneInput, {
                 utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/js/utils.js",
-                initialCountry: "auto",
-                geoIpLookup: function(success, failure) {
-                    fetch("https://ipapi.co/json")
-                        .then(res => res.json())
-                        .then(data => success(data.country_code))
-                        .catch(() => success("es"));
-                },
+                initialCountry: "es",
                 separateDialCode: true,
                 preferredCountries: ["es", "no", "mx", "br", "us"]
             });

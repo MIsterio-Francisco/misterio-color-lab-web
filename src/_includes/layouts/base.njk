@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% set pageTitle = title if (title and "Misterio Color Lab" in title) else (title + " — " + site.name if title else site.name) %}
     {% set pageDesc = seo_description | default(site.description) %}
-    {% set rawImage = seo_image | default(site.image) %}
+    {% set rawImage = seo_image | default(site.image) | shareImage %}
     {% set pageImage = rawImage if (rawImage.startsWith('http://') or rawImage.startsWith('https://')) else (site.url + (rawImage if rawImage.startsWith('/') else '/' + rawImage)) %}
     {% set currentUrl = site.url + page.url %}
 
@@ -100,7 +100,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/style.css?v=20261130-1">
+    <link rel="stylesheet" href="/css/style.css?v=20261229">
     <!-- intl-tel-input CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/css/intlTelInput.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/css/intlTelInput.css"></noscript>
@@ -225,6 +225,6 @@
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@21.2.7/build/js/intlTelInput.min.js"></script>
     <script src="/js/i18n.js"></script>
     <script src="/js/cms-settings.js"></script>
-    <script src="/js/main.js?v=20261130"></script>
+    <script src="/js/main.js?v=20261229"></script>
 </body>
 </html>
